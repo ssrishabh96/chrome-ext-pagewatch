@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PageWatch</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="pw-header">
+    <div class="pw-header-left">
+      <svg class="pw-logo" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/>
+        <path d="M21 21l-4.35-4.35"/>
+        <path d="M11 8v6"/>
+        <path d="M8 11h6"/>
+      </svg>
+      <h1 class="pw-title">PageWatch</h1>
+    </div>
+    <div class="pw-header-actions">
+      <button class="pw-icon-btn" id="btn-add" title="Add new watch" aria-label="Add new watch">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <button class="pw-icon-btn" id="btn-settings" title="Settings" aria-label="Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Tab Bar -->
+  <nav class="pw-tabs" role="tablist">
+    <button class="pw-tab active" role="tab" data-view="dashboard" aria-selected="true">Dashboard</button>
+    <button class="pw-tab" role="tab" data-view="stats">Stats</button>
+  </nav>
+
+  <!-- Dashboard View -->
+  <main class="pw-view active" id="view-dashboard">
+    <div class="pw-toolbar">
+      <span class="pw-watch-count" id="watch-count">0 pages watched</span>
+      <div class="pw-toolbar-actions">
+        <button class="pw-small-btn" id="btn-pause-all" title="Pause all">⏸ All</button>
+        <button class="pw-small-btn" id="btn-resume-all" title="Resume all">▶ All</button>
+      </div>
+    </div>
+    <div id="watch-list" class="pw-watch-list">
+      <!-- Watch cards go here -->
+    </div>
+    <div id="empty-state" class="pw-empty-state" style="display:none;">
+      <div class="pw-empty-icon">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+        </svg>
+      </div>
+      <h3>No pages being watched</h3>
+      <p>Click the <strong>+</strong> button or right-click any page to start monitoring.</p>
+      <button class="pw-btn pw-btn-primary" id="btn-add-empty">Watch your first page</button>
+    </div>
+  </main>
+
+  <!-- Add Watch View -->
+  <div class="pw-view" id="view-add">
+    <div class="pw-view-header">
+      <button class="pw-back-btn" id="btn-back-add" aria-label="Go back">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+      <h2>Add Page to Watch</h2>
+    </div>
+    <form id="add-form" class="pw-form">
+      <div class="pw-field">
+        <label for="add-url">Page URL</label>
+        <div class="pw-input-group">
+          <input type="url" id="add-url" placeholder="https://example.com/page" required aria-required="true">
+          <button type="button" class="pw-input-btn" id="btn-use-current" title="Use current tab URL">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="pw-field">
+        <label for="add-title">Page Name (optional)</label>
+        <input type="text" id="add-title" placeholder="My Important Page">
+      </div>
+      <div class="pw-field">
+        <label for="add-selector">CSS Selector (optional)</label>
+        <input type="text" id="add-selector" placeholder=".price, #status, .content">
+        <span class="pw-hint">Monitor only a specific part of the page. Leave empty to watch the whole page.</span>
+      </div>
+      <div class="pw-field">
+        <label for="add-interval">Check Interval</label>
+        <select id="add-interval" aria-label="Check interval">
+          <option value="5">Every 5 minutes</option>
+          <option value="15">Every 15 minutes</option>
+          <option value="30">Every 30 minutes</option>
+          <option value="60" selected>Every hour</option>
+          <option value="240">Every 4 hours</option>
+          <option value="720">Every 12 hours</option>
+          <option value="1440">Every 24 hours</option>
+        </select>
+      </div>
+      <div class="pw-form-actions">
+        <button type="button" class="pw-btn pw-btn-secondary" id="btn-test-fetch">Test Fetch</button>
+        <button type="submit" class="pw-btn pw-btn-primary">Start Watching</button>
+      </div>
+      <div id="test-result" class="pw-test-result" style="display:none;"></div>
+      <div id="add-error" class="pw-error" style="display:none;"></div>
+    </form>
+  </div>
+
+  <!-- Diff View -->
+  <div class="pw-view" id="view-diff">
+    <div class="pw-view-header">
+      <button class="pw-back-btn" id="btn-back-diff" aria-label="Go back">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+      <h2 id="diff-title">Changes</h2>
+    </div>
+    <div class="pw-diff-nav">
+      <button class="pw-small-btn" id="btn-diff-prev" disabled>← Prev</button>
+      <span id="diff-counter">0 / 0</span>
+      <button class="pw-small-btn" id="btn-diff-next" disabled>Next →</button>
+    </div>
+    <div class="pw-diff-meta" id="diff-meta"></div>
+    <div class="pw-diff-toggle">
+      <button class="pw-toggle-btn active" data-mode="inline">Inline</button>
+      <button class="pw-toggle-btn" data-mode="side">Side by Side</button>
+    </div>
+    <div id="diff-content" class="pw-diff-content"></div>
+  </div>
+
+  <!-- Edit Watch View -->
+  <div class="pw-view" id="view-edit">
+    <div class="pw-view-header">
+      <button class="pw-back-btn" id="btn-back-edit" aria-label="Go back">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+      <h2>Edit Watch</h2>
+    </div>
+    <form id="edit-form" class="pw-form">
+      <input type="hidden" id="edit-id">
+      <div class="pw-field">
+        <label for="edit-title">Page Name</label>
+        <input type="text" id="edit-title">
+      </div>
+      <div class="pw-field">
+        <label for="edit-selector">CSS Selector</label>
+        <input type="text" id="edit-selector" placeholder=".price, #status">
+        <span class="pw-hint">Leave empty to watch the whole page.</span>
+      </div>
+      <div class="pw-field">
+        <label for="edit-interval">Check Interval</label>
+        <select id="edit-interval" aria-label="Check interval">
+          <option value="5">Every 5 minutes</option>
+          <option value="15">Every 15 minutes</option>
+          <option value="30">Every 30 minutes</option>
+          <option value="60">Every hour</option>
+          <option value="240">Every 4 hours</option>
+          <option value="720">Every 12 hours</option>
+          <option value="1440">Every 24 hours</option>
+        </select>
+      </div>
+      <div class="pw-form-actions">
+        <button type="button" class="pw-btn pw-btn-danger" id="btn-edit-delete">Delete</button>
+        <button type="submit" class="pw-btn pw-btn-primary">Save Changes</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Settings View -->
+  <div class="pw-view" id="view-settings">
+    <div class="pw-view-header">
+      <button class="pw-back-btn" id="btn-back-settings" aria-label="Go back">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+      <h2>Settings</h2>
+    </div>
+    <div class="pw-form">
+      <div class="pw-field">
+        <label for="set-default-interval">Default Check Interval</label>
+        <select id="set-default-interval">
+          <option value="5">Every 5 minutes</option>
+          <option value="15">Every 15 minutes</option>
+          <option value="30">Every 30 minutes</option>
+          <option value="60">Every hour</option>
+          <option value="240">Every 4 hours</option>
+          <option value="720">Every 12 hours</option>
+          <option value="1440">Every 24 hours</option>
+        </select>
+      </div>
+      <div class="pw-field pw-toggle-field">
+        <label for="set-notify-desktop">Desktop Notifications</label>
+        <input type="checkbox" id="set-notify-desktop" class="pw-checkbox">
+      </div>
+      <div class="pw-field pw-toggle-field">
+        <label for="set-noise-filter">Smart Noise Filtering</label>
+        <input type="checkbox" id="set-noise-filter" class="pw-checkbox">
+        <span class="pw-hint">Strip timestamps, session tokens, and other dynamic noise before comparison.</span>
+      </div>
+      <div class="pw-field">
+        <label for="set-auto-pause">Auto-pause after N consecutive no-change checks (0 = disabled)</label>
+        <input type="number" id="set-auto-pause" min="0" max="1000" value="0">
+      </div>
+      <div class="pw-field">
+        <label for="set-max-history">Max history entries per page</label>
+        <input type="number" id="set-max-history" min="5" max="500" value="50">
+      </div>
+      <hr class="pw-divider">
+      <div class="pw-field">
+        <button class="pw-btn pw-btn-secondary pw-full-btn" id="btn-export">Export All Data</button>
+      </div>
+      <div class="pw-field">
+        <label for="import-file" class="pw-btn pw-btn-secondary pw-full-btn pw-file-label">Import Data</label>
+        <input type="file" id="import-file" accept=".json" class="pw-file-input">
+      </div>
+      <div class="pw-field">
+        <button class="pw-btn pw-btn-primary pw-full-btn" id="btn-save-settings">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats View -->
+  <main class="pw-view" id="view-stats">
+    <div class="pw-stats-grid" id="stats-grid">
+      <!-- Populated by JS -->
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="pw-toast" role="alert" aria-live="polite"></div>
+
+  <script src="engagement-tracker.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

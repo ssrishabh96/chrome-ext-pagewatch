@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "PageWatch: Web Page Change Monitor",
+  "version": "1.0.0",
+  "description": "Monitor any web page for changes. Get instant notifications when content updates. Visual diffs, CSS selector targeting, smart noise filtering. 100% private.",
+  "permissions": [
+    "storage",
+    "sidePanel",
+    "activeTab",
+    "alarms",
+    "notifications",
+    "scripting",
+    "contextMenus"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Open PageWatch"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "open-pagewatch": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+W",
+        "mac": "Command+Shift+W"
+      },
+      "description": "Open PageWatch side panel"
+    },
+    "watch-current-page": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+M",
+        "mac": "Command+Shift+M"
+      },
+      "description": "Watch current page"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "homepage_url": "https://ssrishabh96.github.io/chrome-extensions/privacy/pagewatch.html"
+}

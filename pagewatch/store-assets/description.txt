@@ -1,0 +1,62 @@
+PageWatch: Web Page Change Monitor — Never miss an update on any web page.
+
+Monitor any website for content changes and get instant notifications when something updates. Perfect for tracking price drops, job postings, competitor pages, news stories, inventory restocks, and more.
+
+🔍 POWERFUL MONITORING
+• Watch any URL with one click or right-click context menu
+• Target specific page elements using CSS selectors (prices, status messages, stock levels)
+• Choose from 7 check intervals: every 5 minutes to every 24 hours
+• Smart noise filtering strips timestamps, session tokens, and dynamic ad content to reduce false alerts
+
+📊 VISUAL DIFFS
+• See exactly what changed with color-coded inline diff view
+• Switch to side-by-side comparison for detailed analysis
+• Green highlights for additions, red for removals
+• Browse through full change history with timestamps
+• Navigate between changes with prev/next controls
+
+🔔 INSTANT NOTIFICATIONS
+• Desktop notifications when changes are detected
+• Badge counter on the extension icon shows unread changes
+• Click a notification to jump straight to the changed page
+
+📋 FULL DASHBOARD
+• Persistent side panel shows all monitored pages at a glance
+• Color-coded status indicators: active (green), changed (orange), error (red), paused (gray)
+• Quick actions: pause, resume, check now, view changes, edit, delete
+• Stats view with total pages, changes detected, and most active page
+• Bulk pause/resume all watches
+
+⚡ SMART FEATURES
+• Test fetch before adding a watch to verify the page is accessible
+• Auto-pause after consecutive no-change checks (configurable)
+• Export/import your entire watchlist and history as JSON
+• Custom page names for easy identification
+• Auto-fills current tab URL for quick setup
+
+🔒 100% PRIVATE
+• All processing happens locally in your browser
+• Zero data sent to any external server
+• No accounts, no API keys, no cloud services
+• No analytics or telemetry transmitted
+• Your browsing data never leaves your machine
+
+⌨️ KEYBOARD SHORTCUTS
+• Ctrl+Shift+W (⌘+Shift+W on Mac): Open PageWatch side panel
+• Ctrl+Shift+M (⌘+Shift+M on Mac): Watch current page
+
+🌙 DARK MODE
+• Automatic dark theme based on your system preferences
+• Full accessibility: ARIA labels, focus rings, keyboard navigation, color-blind safe
+
+USE CASES
+• Track product prices on Amazon, eBay, or any store
+• Monitor job postings for new listings or requirement changes
+• Watch competitor pricing pages and feature announcements
+• Follow government/regulatory pages for policy updates
+• Track inventory restocks for popular items
+• Monitor news pages and blog posts for updates
+• Watch API documentation for changes
+• Track status pages for service incidents
+
+PageWatch is free, open-source, and respects your privacy. No data collection, no subscriptions, no compromises.

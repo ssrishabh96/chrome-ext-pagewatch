@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to PageWatch</title>
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+  <div class="onboard-container">
+    <!-- Step 1: Welcome -->
+    <div class="onboard-step active" data-step="1">
+      <div class="onboard-icon">
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.5">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="M21 21l-4.35-4.35"/>
+          <path d="M11 8v6"/>
+          <path d="M8 11h6"/>
+        </svg>
+      </div>
+      <h1>Never miss a change on any web page</h1>
+      <p>PageWatch monitors your favorite web pages and notifies you the moment something changes. Track prices, job postings, news updates, or any content — all privately in your browser.</p>
+      <div class="onboard-features">
+        <div class="onboard-feature">
+          <span class="feature-icon">🔍</span>
+          <span>Monitor any URL</span>
+        </div>
+        <div class="onboard-feature">
+          <span class="feature-icon">🎯</span>
+          <span>Target specific elements</span>
+        </div>
+        <div class="onboard-feature">
+          <span class="feature-icon">🔔</span>
+          <span>Instant notifications</span>
+        </div>
+        <div class="onboard-feature">
+          <span class="feature-icon">🔒</span>
+          <span>100% private & local</span>
+        </div>
+      </div>
+      <button class="onboard-btn" onclick="nextStep(2)">Get Started →</button>
+    </div>
+
+    <!-- Step 2: How It Works -->
+    <div class="onboard-step" data-step="2">
+      <h2>How it works</h2>
+      <div class="onboard-steps-list">
+        <div class="step-item">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h3>Add a page to watch</h3>
+            <p>Click the + button or right-click any page. Optionally target a specific CSS selector.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h3>Set your check interval</h3>
+            <p>Choose how often to check: every 5 minutes, hourly, daily, or anything in between.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h3>Get notified instantly</h3>
+            <p>When a page changes, you'll get a notification. View a visual diff of exactly what changed.</p>
+          </div>
+        </div>
+      </div>
+      <div class="onboard-nav">
+        <button class="onboard-btn secondary" onclick="nextStep(1)">← Back</button>
+        <button class="onboard-btn" onclick="nextStep(3)">Next →</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Permissions -->
+    <div class="onboard-step" data-step="3">
+      <h2>Your privacy matters</h2>
+      <div class="onboard-privacy">
+        <div class="privacy-item">
+          <span class="privacy-icon good">✓</span>
+          <div>
+            <strong>All processing happens locally</strong>
+            <p>Page content is fetched and compared entirely in your browser.</p>
+          </div>
+        </div>
+        <div class="privacy-item">
+          <span class="privacy-icon good">✓</span>
+          <div>
+            <strong>No data sent to any server</strong>
+            <p>Zero external API calls. Your browsing data never leaves your machine.</p>
+          </div>
+        </div>
+        <div class="privacy-item">
+          <span class="privacy-icon good">✓</span>
+          <div>
+            <strong>Smart noise filtering</strong>
+            <p>Automatically ignores timestamps, session tokens, and ads to reduce false alerts.</p>
+          </div>
+        </div>
+        <div class="privacy-item">
+          <span class="privacy-icon good">✓</span>
+          <div>
+            <strong>Export & delete anytime</strong>
+            <p>Export your watch list and history as JSON. Delete everything with one click.</p>
+          </div>
+        </div>
+      </div>
+      <button class="onboard-btn" onclick="finish()">Start Watching Pages →</button>
+      <p class="onboard-shortcut">Tip: Use <kbd>Ctrl+Shift+W</kbd> (<kbd>⌘+Shift+W</kbd> on Mac) to open PageWatch anytime</p>
+    </div>
+
+    <!-- Progress dots -->
+    <div class="onboard-dots">
+      <span class="dot active" data-dot="1"></span>
+      <span class="dot" data-dot="2"></span>
+      <span class="dot" data-dot="3"></span>
+    </div>
+  </div>
+
+  <script src="onboarding.js"></script>
+</body>
+</html>

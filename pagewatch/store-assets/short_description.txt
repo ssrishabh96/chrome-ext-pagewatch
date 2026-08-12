@@ -1,0 +1,1 @@
+Monitor any web page for changes with visual diffs, CSS selector targeting, and smart noise filtering. 100% private.
